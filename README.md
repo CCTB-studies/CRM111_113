@@ -6,9 +6,7 @@ This Django project demonstrates CWE-434 (Unrestricted Upload of File with Dange
 
 This educational project showcases:
 - **Vulnerable Implementation**: A file upload system without proper validation
-- **Secure Implementation**: Properly mitigated file upload with validation and security controls
 - **Attack Scenarios**: Demonstrations of how unrestricted file uploads can be exploited
-- **Security Testing**: Validation of both vulnerable and secure implementations
 
 ## Project Structure
 
@@ -16,7 +14,6 @@ This educational project showcases:
 cwe434/
 ├── cew434app/          # Main Django application
 │   ├── views.py        # Vulnerable file upload implementation
-│   ├── views_mitigation.py  # Secure file upload implementation
 │   ├── forms.py        # Form definitions
 │   ├── models.py       # Database models
 │   └── urls.py         # URL routing
@@ -27,9 +24,7 @@ cwe434/
 ├── docs/               # Project documentation
 │   ├── phase-1-project-setup.md
 │   ├── phase-2-vulnerable-implementation.md
-│   ├── phase-3-attack-scenarios.md
-│   ├── phase-4-secure-implementation.md
-│   └── phase-5-testing-validation.md
+│   └── phase-3-attack-scenarios.md
 └── manage.py           # Django management script
 ```
 
@@ -86,13 +81,6 @@ python manage.py runserver
 - No file size limits
 - Demonstrates security risks
 
-### Secure Implementation (Mitigation)
-- File type validation (whitelist approach)
-- File size restrictions
-- MIME type verification
-- Secure file storage with sanitized filenames
-- Content scanning capabilities
-
 ## Security Warnings
 
 ⚠️ **WARNING**: This project contains intentionally vulnerable code for educational purposes.
@@ -107,15 +95,12 @@ Detailed documentation is available in the `docs/` directory:
 - Phase 1: Project Setup
 - Phase 2: Vulnerable Implementation
 - Phase 3: Attack Scenarios
-- Phase 4: Secure Implementation
-- Phase 5: Testing & Validation
 
 ## Learning Objectives
 
 - Understand CWE-434 vulnerabilities
-- Learn proper file upload validation techniques
-- Implement security controls for file uploads
-- Test and validate security implementations
+- Recognize security risks in file upload systems
+- Analyze attack vectors and exploitation techniques
 
 ## Contributing
 
