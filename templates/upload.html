@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CWE-434: Unrestricted File Upload - Vulnerable Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #d32f2f;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .warning strong {
+            color: #856404;
+        }
+        
+        .upload-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        
+        .upload-section h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .form-group input[type="file"]:hover {
+            border-color: #667eea;
+        }
+        
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #5568d3;
+        }
+        
+        .result-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .danger {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .file-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        
+        .file-info-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .file-info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .file-info-item strong {
+            display: inline-block;
+            width: 150px;
+            color: #495057;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .badge-warning {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .recent-uploads {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .recent-uploads h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .upload-list {
+            list-style: none;
+        }
+        
+        .upload-list li {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .upload-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .upload-list a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .upload-list a:hover {
+            text-decoration: underline;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔓 CWE-434: Unrestricted File Upload Vulnerability</h1>
+            <p>This is a <strong>vulnerable implementation</strong> for educational purposes. It demonstrates how unrestricted file uploads can be exploited.</p>
+        </div>
+        
+        <div class="warning">
+            <strong>⚠️ Warning:</strong> This application is intentionally vulnerable. It accepts ANY file type without validation. Do NOT use this code in production!
+        </div>
+        
+        <div class="upload-section">
+            <h2>Upload File</h2>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-group">
+                    {{ form.file.label_tag }}
+                    {{ form.file }}
+                    <small style="color: #666; display: block; margin-top: 5px;">
+                        {{ form.file.help_text }}
+                    </small>
+                </div>
+                <button type="submit" class="btn">Upload File</button>
+            </form>
+        </div>
+        
+        {% if file_info %}
+        <div class="result-section">
+            <h2>Upload Result</h2>
+            
+            <div class="success">
+                <strong>✓ File uploaded successfully!</strong>
+            </div>
+            
+            {% if file_info.is_dangerous %}
+            <div class="danger">
+                <strong>⚠️ DANGER:</strong> This file type is potentially dangerous and could be executed on the server!
+                <br><br>
+                <strong>Risk Level:</strong> <span class="badge badge-danger">{{ file_info.danger_level }}</span>
+            </div>
+            {% endif %}
+            
+            <div class="file-info">
+                <h3>File Information</h3>
+                <div class="file-info-item">
+                    <strong>Filename:</strong> {{ file_info.name }}
+                </div>
+                <div class="file-info-item">
+                    <strong>Size:</strong> {{ file_info.size }} bytes
+                </div>
+                <div class="file-info-item">
+                    <strong>Content Type:</strong> {{ file_info.content_type }}
+                </div>
+                <div class="file-info-item">
+                    <strong>Extension:</strong> 
+                    <code>{{ file_info.extension }}</code>
+                    {% if file_info.is_dangerous %}
+                        <span class="badge badge-danger">DANGEROUS</span>
+                    {% endif %}
+                </div>
+                <div class="file-info-item">
+                    <strong>Stored Path:</strong> <code>{{ file_info.path }}</code>
+                </div>
+                <div class="file-info-item">
+                    <strong>Accessible URL:</strong> 
+                    <a href="{{ file_info.url }}" target="_blank">{{ file_info.url }}</a>
+                </div>
+                
+                {% if file_info.execution_note %}
+                <div class="file-info-item" style="background: #fff3cd; padding: 15px; margin-top: 15px; border-radius: 5px;">
+                    <strong>⚠️ Execution Risk:</strong><br>
+                    <code style="display: block; margin-top: 10px; background: white; padding: 10px;">
+                        {{ file_info.execution_note }}
+                    </code>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if recent_uploads %}
+        <div class="recent-uploads">
+            <h3>Recent Uploads (Last 10)</h3>
+            <ul class="upload-list">
+                {% for upload in recent_uploads %}
+                <li>
+                    <span>
+                        <a href="{{ upload.file.url }}" target="_blank">{{ upload.original_filename }}</a>
+                    </span>
+                    <span style="color: #999; font-size: 14px;">
+                        {{ upload.uploaded_at|date:"Y-m-d H:i:s" }}
+                    </span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CWE-434 Mitigation Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .nav-links {
+            background: #ecf0f1;
+            padding: 15px 40px;
+            text-align: center;
+        }
+        
+        .nav-links a {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: #2980b9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .intro {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin-bottom: 40px;
+            border-radius: 5px;
+        }
+        
+        .intro h2 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .intro p {
+            color: #856404;
+            line-height: 1.6;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .step:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .step-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step h3 {
+            color: #2c3e50;
+            font-size: 1.4em;
+        }
+        
+        .severity-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .severity-critical {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .severity-high {
+            background: #fd7e14;
+            color: white;
+        }
+        
+        .severity-medium {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .step-description {
+            color: #6c757d;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+        
+        .action-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .action-list li {
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            background: white;
+            border-left: 3px solid #667eea;
+            border-radius: 5px;
+            position: relative;
+            padding-left: 45px;
+        }
+        
+        .action-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #28a745;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        .footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .step-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .severity-badge {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ CWE-434 Mitigation Guide</h1>
+            <p>Complete Security Checklist for File Upload Protection</p>
+        </div>
+        
+        <div class="nav-links">
+            <a href="/">← Back to Upload Demo</a>
+        </div>
+        
+        <div class="content">
+            <div class="intro">
+                <h2>About CWE-434: Unrestricted Upload of File with Dangerous Type</h2>
+                <p>
+                    <strong>CWE-434</strong> is a critical security vulnerability that occurs when an application 
+                    allows users to upload files without proper validation and restrictions. Attackers can exploit 
+                    this to upload malicious files (HTML with JavaScript, executables, PHP shells, etc.) that can 
+                    lead to Cross-Site Scripting (XSS), Remote Code Execution (RCE), or complete system compromise.
+                </p>
+                <p style="margin-top: 10px;">
+                    <strong>Below are {{ total_steps }} essential security measures</strong> you must implement 
+                    to protect your application from file upload attacks.
+                </p>
+            </div>
+            
+            {% for step in mitigation_steps %}
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-title">
+                        <div class="step-number">{{ step.number }}</div>
+                        <h3>{{ step.title }}</h3>
+                    </div>
+                    <span class="severity-badge severity-{{ step.severity|lower }}">
+                        {{ step.severity }}
+                    </span>
+                </div>
+                
+                <p class="step-description">{{ step.description }}</p>
+                
+                <ul class="action-list">
+                    {% for action in step.actions %}
+                    <li>{{ action }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="footer">
+            <p><strong>Remember:</strong> Security is a multi-layered approach. Implement ALL these measures, not just one or two.</p>
+            <p>For more information, visit <a href="https://cwe.mitre.org/data/definitions/434.html" target="_blank">CWE-434 Official Documentation</a></p>
+            <p style="margin-top: 20px; opacity: 0.7; font-size: 0.9em;">
+                This is a demonstration project for educational purposes only.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
